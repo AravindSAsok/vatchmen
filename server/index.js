@@ -1,10 +1,15 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import path from "node:path";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { searchLinkedInJobs } from "./sources/linkedin.js";
 
 const app = express();
 const port = Number(process.env.PORT) || 3001;
+const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
+const frontendBuild = path.resolve(currentDirectory, "../dist");
 
 app.use(cors());
 app.use(express.json());
@@ -43,6 +48,13 @@ app.get("/api/jobs/search", async (req, res) => {
     });
   }
 });
+
+if (existsSync(frontendBuild)) {
+  app.use(express.static(frontendBuild));
+  app.get("*", (_req, res) => {
+    res.sendFile(path.join(frontendBuild, "index.html"));
+  });
+}
 
 app.listen(port, () => {
   console.log(`Job Watcher API running at http://localhost:${port}`);
