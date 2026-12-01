@@ -8,7 +8,7 @@ const POSTED_WITHIN = {
 };
 
 function cleanText(value) {
-  return (value || "").replace(/\\s+/g, " ").trim();
+  return (value || "").replace(/\s+/g, " ").trim();
 }
 
 function normalizeJobUrl(href) {
@@ -74,7 +74,7 @@ export async function searchLinkedInJobs({ keywords, location, postedWithin, lim
       location: jobLocation || "Location not listed",
       postedAt: postedText || null,
       postedLabel: postedText || "Date unavailable",
-      applicationType: easyApply ? "Easy Apply" : "Standard / type not specified",
+      applicationType: easyApply ? "Easy Apply" : "Application type unavailable",
       url: link,
       source: "LinkedIn"
     });
