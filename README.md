@@ -22,12 +22,14 @@ npm run dev
 
 Open the Vite URL shown in the terminal (usually http://localhost:5173). The API runs on http://localhost:3001.
 
-For a production frontend build:
+For a production build and local production server:
 
 ```bash
 npm run build
 npm start
 ```
+
+The Express server serves the generated `dist/` folder when it exists.
 
 ## Search filters
 - Role / keywords
@@ -37,7 +39,7 @@ npm start
 ## Important LinkedIn limitation
 The first adapter uses LinkedIn's public guest job-search HTML endpoint. This is not an official public developer API and may be rate-limited, blocked, or changed by LinkedIn. The app does not bypass sign-in, CAPTCHAs, or access controls. If LinkedIn blocks a request, the app reports an error rather than fabricating results.
 
-Application type is only marked Easy Apply when the source explicitly exposes that label. Otherwise the listing is marked as not explicitly identified.
+Application type is only marked Easy Apply when the source explicitly exposes that label. Other listings remain visible, but the exact application method may not always be available from the search result.
 
 ## Adding another source
 Add a new adapter under `server/sources/`, normalize its output to the job shape used by the LinkedIn adapter, and expose it through the search API. Keep each source isolated.
